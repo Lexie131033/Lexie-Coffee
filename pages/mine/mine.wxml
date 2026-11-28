@@ -1,0 +1,56 @@
+<view class="page">
+  <view class="card profile">
+    <view class="avatar">{{avatarLetter}}</view>
+    <view class="who" bindtap="goProfile" hover-class="who-hover">
+      <view class="name-line">
+        <text class="name">{{nickname}}</text>
+        <text class="name-arrow">›</text>
+      </view>
+      <text class="sub"><text class="coffee-num">{{coffeeCount}}</text>杯咖啡</text>
+    </view>
+  </view>
+
+  <view class="card links">
+    <view class="link" bindtap="onDemoTap">
+      <text class="link-name">兑换卡券</text>
+      <text class="arrow">›</text>
+    </view>
+    <view class="link" bindtap="onDemoTap">
+      <text class="link-name">地址管理</text>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <view class="card calendar">
+    <view class="cal-head">
+      <text class="cal-title">{{monthTitle}}咖啡日历</text>
+      <view class="cal-nav">
+        <text class="nav" data-dir="-1" bindtap="prevMonth">‹</text>
+        <text class="nav {{canNext ? '' : 'disabled'}}" data-dir="1" bindtap="nextMonth">›</text>
+      </view>
+    </view>
+
+    <view class="weekdays">
+      <text wx:for="{{weekdays}}" wx:key="*this">{{item}}</text>
+    </view>
+
+    <view class="grid">
+      <view
+        class="cell {{item.empty ? 'empty' : ''}} {{item.hasOrder ? 'ordered' : ''}} {{item.isToday ? 'today' : ''}}"
+        wx:for="{{days}}"
+        wx:key="key"
+      >
+        <block wx:if="{{!item.empty}}">
+          <text class="day">{{item.day}}</text>
+          <view class="cup" wx:if="{{item.hasOrder}}"></view>
+        </block>
+      </view>
+    </view>
+
+    <view class="legend">
+      <view class="cup"></view>
+      <text>当日有下单</text>
+    </view>
+    <view class="tip" wx:if="{{tip}}">{{tip}}</view>
+  </view>
+</view>

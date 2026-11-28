@@ -1,0 +1,33 @@
+<view class="page">
+  <view class="tip" wx:if="{{tip}}">{{tip}}</view>
+
+  <block wx:if="{{order}}">
+    <view class="ok">下单成功</view>
+
+    <view class="card pickup">
+      <text class="label">取餐号</text>
+      <text class="number">{{pickupNo}}</text>
+      <text class="muted">{{typeText}} · 请凭取餐号取餐</text>
+    </view>
+
+    <view class="card detail">
+      <view class="row"><text>订单金额</text><text class="strong">{{amountText}}</text></view>
+      <view class="row"><text>下单时间</text><text>{{createdText}}</text></view>
+      <view class="row"><text>订单键</text><text class="mono">{{pickupKey}}</text></view>
+      <view class="divider"></view>
+      <view class="row" wx:for="{{itemLines}}" wx:key="name">
+        <text>{{item.name}} × {{item.quantity}}</text>
+        <text>{{item.priceText}}</text>
+      </view>
+    </view>
+
+    <view class="actions">
+      <button class="btn-sub" bindtap="goMenu">继续点单</button>
+      <button class="btn-primary" bindtap="goOrders">查看我的订单</button>
+    </view>
+  </block>
+
+  <view class="actions" wx:else>
+    <button class="btn-primary" bindtap="goMenu">去点单</button>
+  </view>
+</view>

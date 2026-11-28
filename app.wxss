@@ -1,0 +1,54 @@
+page {
+  /* 萃取层次 · 6 色系统：暖色只留 espresso 与 crema，其余走冷中性 */
+  --color-primary: #211A17;      /* espresso · 正文 / 主按钮 */
+  --color-accent: #A9601A;       /* crema · 仅用于浅底数字，不放深底 */
+  --color-text: #211A17;
+  --color-text-sub: #52615C;     /* steel · 次级文字 */
+  --color-bg: #FCFAF7;           /* milk · 近白底 */
+  --color-card: #FFFFFF;
+  --color-line: #E9EFEC;         /* ice · 分隔线 */
+  --color-danger: #C0392B;       /* signal · 售罄 / 错误 */
+  --color-ice: #E9EFEC;          /* 次级表面 / 选中底 */
+  --color-steel: #52615C;        /* 图片占位块 */
+  --color-danger-soft: #F9E9E6;  /* 错误提示底 */
+  --color-disabled: #D7DEDA;     /* 置灰 / 售罄占位 */
+  --font-num: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+
+view, text, image, button {
+  box-sizing: border-box;
+}
+
+.card {
+  background: var(--color-card);
+  border-radius: 20rpx;
+  padding: 24rpx;
+}
+
+.muted {
+  color: var(--color-text-sub);
+  font-size: 24rpx;
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: #FFFFFF;
+  border-radius: 999rpx;
+  font-size: 30rpx;
+}
+
+.btn-primary[disabled] {
+  background: var(--color-disabled);
+  color: #FFFFFF;
+}
+
+.safe-bottom {
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+}

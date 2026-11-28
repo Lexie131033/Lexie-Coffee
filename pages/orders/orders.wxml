@@ -1,0 +1,51 @@
+<view class="page">
+  <view class="page-head">
+    <text class="page-title">我的订单</text>
+  </view>
+
+  <view class="tip" wx:if="{{tip}}">{{tip}}</view>
+
+  <scroll-view class="scroll" scroll-y wx:if="{{!loading && orders.length > 0}}">
+    <view
+      class="order-card"
+      wx:for="{{orders}}"
+      wx:key="_id"
+      data-id="{{item._id}}"
+      bindtap="goDetail"
+      hover-class="card-hover"
+      hover-stay-time="80"
+    >
+      <view class="card-head">
+        <text class="mode-tag">{{item.typeText}}</text>
+        <text class="store">{{item.storeName}}</text>
+        <text class="status">{{item.statusText}}</text>
+      </view>
+
+      <view class="goods" wx:for="{{item.itemLines}}" wx:for-item="line" wx:key="name">
+        <view class="thumb"><text>{{line.initial}}</text></view>
+        <view class="goods-info">
+          <text class="goods-name">{{line.name}}</text>
+          <text class="goods-spec" wx:if="{{line.specsText}}">{{line.specsText}}</text>
+        </view>
+        <text class="goods-qty">×{{line.quantity}}</text>
+      </view>
+
+      <view class="card-foot">
+        <text class="time">{{item.createdText}}</text>
+        <text class="sum">共{{item.count}}件商品 合计 <text class="amount">{{item.amountText}}</text></text>
+      </view>
+
+      <view class="card-link">查看详情 ›</view>
+    </view>
+
+    <view class="list-end">没有更多订单了</view>
+  </scroll-view>
+
+  <view class="loading" wx:if="{{loading}}">正在加载订单…</view>
+
+  <view class="empty" wx:if="{{!loading && orders.length === 0}}">
+    <text class="empty-title">还没有订单</text>
+    <text class="empty-sub">选一杯喜欢的咖啡吧</text>
+    <button class="btn-primary" bindtap="goMenu">去点单</button>
+  </view>
+</view>

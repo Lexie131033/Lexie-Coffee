@@ -1,0 +1,52 @@
+<view class="page">
+  <view class="tip" wx:if="{{tip}}">{{tip}}</view>
+
+  <block wx:if="{{product}}">
+    <view class="hero {{soldOut ? 'off' : ''}}">
+      <text class="hero-name">{{product.name}}</text>
+      <text class="hero-price">{{product.priceText}}</text>
+    </view>
+
+    <view class="card intro">
+      <text class="intro-name">{{product.name}}</text>
+      <text class="muted">{{product.desc}}</text>
+      <text class="muted">标签：{{product.tagsText}}</text>
+      <text class="stock {{soldOut ? 'danger' : ''}}">{{stockText}}</text>
+    </view>
+
+    <view class="card group" wx:for="{{groups}}" wx:key="key">
+      <text class="group-name">{{item.name}}</text>
+      <view class="opts">
+        <view
+          class="opt {{item.selected === opt ? 'on' : ''}}"
+          wx:for="{{item.options}}"
+          wx:for-item="opt"
+          wx:key="*this"
+          data-key="{{item.key}}"
+          data-value="{{opt}}"
+          bindtap="selectSpec"
+        >{{opt}}</view>
+      </view>
+    </view>
+
+    <view class="card qty-row">
+      <text class="group-name">数量</text>
+      <view class="qty">
+        <text class="qty-btn" data-delta="-1" bindtap="changeQty">−</text>
+        <text class="qty-num">{{quantity}}</text>
+        <text class="qty-btn" data-delta="1" bindtap="changeQty">+</text>
+      </view>
+    </view>
+
+    <view class="soldout-tip" wx:if="{{soldOut}}">该商品已售罄，暂不可加购</view>
+  </block>
+
+  <view class="bar safe-bottom">
+    <view class="total">
+      <text class="muted">合计（参考）</text>
+      <text class="total-price">{{totalText}}</text>
+    </view>
+    <button class="btn-primary" bindtap="onAdd" disabled="{{soldOut || !product}}">加入购物车</button>
+    <button class="btn-sub" bindtap="goCart">去购物车</button>
+  </view>
+</view>

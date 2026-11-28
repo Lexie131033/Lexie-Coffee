@@ -1,0 +1,27 @@
+<view class="page">
+  <view class="avatar-wrap">
+    <view class="avatar">{{avatarLetter}}</view>
+  </view>
+
+  <view class="card info">
+    <view class="row">
+      <text class="label">昵称</text>
+      <input
+        class="value"
+        value="{{nickname}}"
+        bindinput="onNicknameInput"
+        maxlength="12"
+        placeholder="请输入昵称"
+        placeholder-class="ph"
+      />
+    </view>
+
+    <view class="row tappable" bindtap="chooseGender" hover-class="row-hover">
+      <text class="label">性别</text>
+      <text class="value {{gender ? '' : 'ph'}}">{{gender || '请选择'}}</text>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <view class="hint">修改后自动保存在本机</view>
+</view>

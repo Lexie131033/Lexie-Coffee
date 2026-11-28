@@ -1,0 +1,232 @@
+.page {
+  min-height: 100vh;
+  padding: 40rpx 28rpx 64rpx;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 32rpx;
+  padding: 32rpx 40rpx;
+  min-height: 320rpx;
+  box-sizing: border-box;
+  background: var(--color-ice);
+}
+
+.avatar {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-num);
+  font-size: 68rpx;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.who {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.name-line {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.name {
+  font-size: 48rpx;
+  font-weight: 500;
+  color: var(--color-primary);
+}
+
+.name-arrow {
+  font-size: 40rpx;
+  color: var(--color-text-sub);
+  line-height: 1;
+}
+
+.who-hover {
+  opacity: 0.7;
+}
+
+.sub {
+  font-size: 34rpx;
+  color: var(--color-text-sub);
+  font-family: var(--font-num);
+}
+
+.coffee-num {
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+.links {
+  margin-top: 20rpx;
+  padding: 8rpx 24rpx;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 96rpx;
+}
+
+.link + .link {
+  border-top: 2rpx solid var(--color-line);
+}
+
+.link-name {
+  font-size: 28rpx;
+  color: var(--color-primary);
+}
+
+.arrow {
+  font-size: 34rpx;
+  color: var(--color-text-sub);
+  line-height: 1;
+}
+
+.calendar {
+  margin-top: 20rpx;
+  padding: 28rpx 24rpx;
+}
+
+.cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+}
+
+.cal-title {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: var(--color-primary);
+}
+
+.cal-nav {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.nav {
+  width: 64rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  color: var(--color-primary);
+  line-height: 1;
+}
+
+.nav.disabled {
+  color: var(--color-disabled);
+}
+
+.weekdays,
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.weekdays text {
+  width: 14.2857%;
+  text-align: center;
+  font-size: 24rpx;
+  color: var(--color-text-sub);
+  padding-bottom: 16rpx;
+}
+
+.cell {
+  width: 14.2857%;
+  height: 104rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  border-radius: 12rpx;
+}
+
+.cell.today {
+  background: var(--color-ice);
+}
+
+.cell.empty {
+  background: transparent;
+}
+
+.day {
+  font-family: var(--font-num);
+  font-size: 26rpx;
+  color: var(--color-primary);
+}
+
+.cell.ordered .day {
+  font-weight: 500;
+}
+
+/* 自制咖啡杯标记：杯身 + 杯耳 + 热气，与参考图图标无关 */
+.cup {
+  position: relative;
+  width: 20rpx;
+  height: 18rpx;
+  background: var(--color-accent);
+  border-radius: 2rpx 2rpx 6rpx 6rpx;
+}
+
+.cup::before {
+  content: '';
+  position: absolute;
+  right: -8rpx;
+  top: 3rpx;
+  width: 8rpx;
+  height: 10rpx;
+  border: 2rpx solid var(--color-accent);
+  border-left: none;
+  border-radius: 0 6rpx 6rpx 0;
+}
+
+.cup::after {
+  content: '';
+  position: absolute;
+  left: 4rpx;
+  top: -8rpx;
+  width: 2rpx;
+  height: 6rpx;
+  background: var(--color-accent);
+  box-shadow: 7rpx 0 0 var(--color-accent);
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-top: 24rpx;
+  padding-top: 20rpx;
+  border-top: 2rpx solid var(--color-line);
+}
+
+.legend text {
+  font-size: 24rpx;
+  color: var(--color-text-sub);
+}
+
+.tip {
+  margin-top: 16rpx;
+  padding: 16rpx;
+  border-radius: 12rpx;
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+  font-size: 24rpx;
+}

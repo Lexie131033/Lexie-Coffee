@@ -1,0 +1,164 @@
+.page {
+  min-height: 100vh;
+  padding: 24rpx 28rpx 180rpx;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title {
+  font-size: 34rpx;
+  font-weight: 500;
+}
+
+.types {
+  display: flex;
+  border: 2rpx solid var(--color-line);
+  border-radius: 999rpx;
+  overflow: hidden;
+}
+
+.type {
+  padding: 10rpx 18rpx;
+  font-size: 22rpx;
+  color: var(--color-text-sub);
+}
+
+.type.on {
+  background: var(--color-primary);
+  color: #FFFFFF;
+}
+
+.tip {
+  margin-top: 20rpx;
+  padding: 18rpx;
+  border-radius: 12rpx;
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+  font-size: 26rpx;
+}
+
+.empty {
+  margin-top: 120rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32rpx;
+  color: var(--color-text-sub);
+}
+
+.empty button {
+  width: 320rpx;
+}
+
+.line {
+  margin-top: 20rpx;
+}
+
+.line.off {
+  opacity: 0.65;
+}
+
+.line-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8rpx;
+}
+
+.lname {
+  font-size: 30rpx;
+  font-weight: 500;
+}
+
+.remove {
+  font-size: 24rpx;
+  color: var(--color-text-sub);
+}
+
+.line-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16rpx;
+}
+
+.price {
+  font-family: var(--font-num);
+  font-size: 30rpx;
+  font-weight: 500;
+  color: var(--color-accent);
+}
+
+.qty {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.qty-btn {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 50%;
+  border: 2rpx solid var(--color-line);
+  text-align: center;
+  line-height: 84rpx;
+  font-size: 30rpx;
+}
+
+.qty-num {
+  font-family: var(--font-num);
+  font-size: 28rpx;
+  min-width: 36rpx;
+  text-align: center;
+}
+
+.soldout {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: var(--color-danger);
+}
+
+.sum {
+  margin-top: 24rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.sum-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 28rpx;
+}
+
+.sum-row text:last-child {
+  font-family: var(--font-num);
+}
+
+.sum-price {
+  font-family: var(--font-num);
+  font-size: 36rpx;
+  font-weight: 500;
+  color: var(--color-accent);
+}
+
+.bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 16rpx 28rpx;
+  background: var(--color-card);
+  border-top: 2rpx solid var(--color-line);
+}
+
+.bar button {
+  margin: 0;
+  width: 100%;
+}

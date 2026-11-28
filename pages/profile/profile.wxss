@@ -1,0 +1,82 @@
+.page {
+  min-height: 100vh;
+  padding-bottom: 64rpx;
+}
+
+.avatar-wrap {
+  height: 320rpx;
+  background: var(--color-ice);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-num);
+  font-size: 68rpx;
+  font-weight: 500;
+}
+
+.info {
+  position: relative;
+  margin: -80rpx 28rpx 0;
+  padding: 8rpx 24rpx;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  min-height: 112rpx;
+  gap: 24rpx;
+}
+
+.row + .row {
+  border-top: 2rpx solid var(--color-line);
+}
+
+.row.tappable {
+  cursor: pointer;
+}
+
+.row-hover {
+  opacity: 0.7;
+}
+
+.label {
+  width: 112rpx;
+  flex-shrink: 0;
+  font-size: 30rpx;
+  color: var(--color-text-sub);
+}
+
+.value {
+  flex: 1;
+  min-width: 0;
+  font-size: 32rpx;
+  color: var(--color-primary);
+}
+
+.ph {
+  color: var(--color-disabled);
+}
+
+.arrow {
+  font-size: 36rpx;
+  color: var(--color-text-sub);
+  line-height: 1;
+}
+
+.hint {
+  margin-top: 32rpx;
+  text-align: center;
+  font-size: 24rpx;
+  color: var(--color-text-sub);
+}

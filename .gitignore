@@ -1,0 +1,20 @@
+# ---- 本地私密配置（含真实 AppID / 云环境 ID，绝不入库）----
+project.config.json
+project.private.config.json
+config/env.js
+
+# ---- AI 生成商品图：风格未定且带水印，暂不入库 ----
+assets/products/
+
+# ---- 依赖与构建产物 ----
+node_modules/
+miniprogram_npm/
+dist/
+build/
+
+# ---- 编辑器 / 系统临时文件 ----
+.idea/
+.vscode/
+.DS_Store
+*.log
+*.tmp

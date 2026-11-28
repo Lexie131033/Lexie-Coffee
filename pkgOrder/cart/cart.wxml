@@ -1,0 +1,45 @@
+<view class="page">
+  <view class="card head">
+    <text class="title">购物车</text>
+    <view class="types">
+      <view class="type {{orderType === 'dine_in' ? 'on' : ''}}" data-type="dine_in" bindtap="switchType">到店自取</view>
+      <view class="type {{orderType === 'delivery' ? 'on' : ''}}" data-type="delivery" bindtap="switchType">外卖配送</view>
+    </view>
+  </view>
+
+  <view class="tip" wx:if="{{tip}}">{{tip}}</view>
+
+  <view class="empty" wx:if="{{lines.length === 0}}">
+    <text>购物车是空的</text>
+    <button class="btn-primary" bindtap="goMenu">去点单</button>
+  </view>
+
+  <view class="card line {{item.soldOut ? 'off' : ''}}" wx:for="{{lines}}" wx:key="key">
+    <view class="line-top">
+      <text class="lname">{{item.name}}</text>
+      <text class="remove" data-key="{{item.key}}" bindtap="onRemove">移除</text>
+    </view>
+    <text class="muted">{{item.specsText}}</text>
+    <view class="line-row">
+      <text class="price">{{item.priceText}}</text>
+      <view class="qty">
+        <text class="qty-btn" data-key="{{item.key}}" data-delta="-1" bindtap="onChangeQty">−</text>
+        <text class="qty-num">{{item.quantity}}</text>
+        <text class="qty-btn" data-key="{{item.key}}" data-delta="1" bindtap="onChangeQty">+</text>
+      </view>
+    </view>
+    <text class="soldout" wx:if="{{item.soldOut}}">{{item.soldOutText}}，请移除后重试</text>
+  </view>
+
+  <view class="card sum" wx:if="{{lines.length > 0}}">
+    <view class="sum-row">
+      <text>合计（参考）</text>
+      <text class="sum-price">{{totalText}}</text>
+    </view>
+    <text class="muted">共 {{count}} 件。价格与取餐号以服务端提交结果为准。</text>
+  </view>
+
+  <view class="bar safe-bottom">
+    <button class="btn-primary" bindtap="onSubmit" disabled="{{submitting || lines.length === 0 || hasSoldOut}}">提交订单</button>
+  </view>
+</view>

@@ -1,0 +1,47 @@
+<view class="page">
+  <view class="tip" wx:if="{{tip}}">{{tip}}</view>
+
+  <block wx:if="{{order}}">
+    <scroll-view class="scroll" scroll-y>
+      <view class="thanks">感谢您对 Lexie Coffee 的支持，欢迎再次光临</view>
+
+      <view class="card main-card">
+        <view class="card-head">
+          <text class="mode-tag">{{typeText}}</text>
+          <text class="store">Lexie Coffee</text>
+          <text class="status">{{statusText}}</text>
+        </view>
+
+        <view class="item" wx:for="{{itemLines}}" wx:key="name">
+          <view class="thumb"><text>{{item.initial}}</text></view>
+          <view class="item-info">
+            <text class="item-name">{{item.name}}</text>
+            <text class="item-spec" wx:if="{{item.specsText}}">{{item.specsText}}</text>
+          </view>
+          <view class="item-right">
+            <text class="item-price">{{item.priceText}}</text>
+            <text class="qty">×{{item.quantity}}</text>
+          </view>
+        </view>
+
+        <view class="total-row">
+          <text>共{{count}}件商品</text>
+          <text>合计 <text class="amount">{{amountText}}</text></text>
+        </view>
+      </view>
+
+      <view class="card info-card">
+        <view class="info-row"><text>订单编号</text><text class="mono">{{pickupKey}}</text></view>
+        <view class="info-row"><text>下单时间</text><text>{{createdText}}</text></view>
+        <view class="info-row"><text>取餐方式</text><text>{{typeText}}</text></view>
+        <view class="info-row"><text>订单状态</text><text>{{statusText}}</text></view>
+        <view class="info-row"><text>取餐号</text><text class="strong">{{pickupNo}}</text></view>
+      </view>
+    </scroll-view>
+
+    <view class="footer safe-bottom">
+      <button class="btn-back" bindtap="goList">返回订单</button>
+      <button class="btn-primary" bindtap="goMenu">再来一单</button>
+    </view>
+  </block>
+</view>
