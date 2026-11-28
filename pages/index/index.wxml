@@ -1,4 +1,4 @@
-<!-- 第 3 步联调版首页：品牌头 / 双入口 / 爆品横滑 = 原型结构；底部联调区为临时，第 4 步验收后移除 -->
+<!-- 首页：品牌头 / 双入口 / 爆品横滑，原型结构 -->
 <view class="page">
 
   <view class="hero">
@@ -28,18 +28,6 @@
       <text class="soldout" wx:if="{{item.soldOut}}">已售罄</text>
     </view>
   </scroll-view>
-  <view class="empty" wx:else>暂无商品，先点下方「初始化商品」</view>
-
-  <view class="debug card">
-    <text class="debug-title">第 3 步联调区（第 4 步验收后移除）</text>
-    <view class="btns">
-      <button size="mini" bindtap="onSeed" disabled="{{busy}}">初始化商品</button>
-      <button size="mini" bindtap="onOrder" disabled="{{busy}}">下 1 单</button>
-      <button size="mini" bindtap="onSoldOut" disabled="{{busy}}">售罄拦截</button>
-      <button size="mini" bindtap="onConcurrent" disabled="{{busy}}">并发 20 单</button>
-    </view>
-    <text class="log">{{log}}</text>
-    <text class="debug-tip">并发测试会消耗 P01 库存，跑完请再点「初始化商品」重置现场。</text>
-  </view>
+  <view class="empty" wx:else>暂无商品，请检查云函数与商品数据</view>
 
 </view>
